@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oscar Demeulenaere — Physicist in Ultrafast Ultrasound Imaging</title>
+<meta name="description" content="Oscar Demeulenaere, physicist working on 3D ultrafast ultrasound imaging, ultrasound localization microscopy, and acoustic metamaterials." />
+<style>
+  :root {
+    --ink: #1a1d23;
+    --muted: #5a6270;
+    --line: #e4e7ec;
+    --accent: #0f5ea8;
+    --accent-soft: #eef4fb;
+    --bg: #fdfdfc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); }
+  h2 { font-family: system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 18px; }
+
+  /* ===== Header above tabs ===== */
+  header { padding: 40px 0 22px; }
+  .header-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  header h1 { font-size: 2.1rem; font-weight: 400; letter-spacing: 0.01em; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 10px 18px; font-family: system-ui, sans-serif; font-size: 0.85rem; align-items: center; }
+  .contact-row a, .contact-row span { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .contact-row a:hover { color: var(--accent); }
+  .contact-row svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+  .contact-row svg.orcid circle { fill: #a6ce39; }
+  .contact-row svg.orcid text { fill: #fff; font-family: Arial, sans-serif; font-weight: 700; }
+
+  /* ===== Tabs ===== */
+  nav.tabs { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(253,253,252,0.97); backdrop-filter: blur(6px); z-index: 10; }
+  nav.tabs .wrap { display: flex; gap: 4px; padding: 0 24px; font-family: system-ui, sans-serif; font-size: 0.88rem; overflow-x: auto; }
+  nav.tabs a { color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; padding: 13px 13px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  nav.tabs a:hover { color: var(--accent); }
+  nav.tabs a.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+
+  .panel { display: none; padding: 36px 0 8px; animation: fade 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* ===== Home ===== */
+  .home-grid { display: grid; grid-template-columns: 240px 1fr; gap: 34px; align-items: start; }
+  .home-grid img.photo { width: 240px; height: 240px; border-radius: 12px; object-fit: cover; background: #ffffff; border: 1px solid var(--line); }
+  .home-grid .about-title { font-family: system-ui, sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+  .box-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 20px; }
+  .box-link { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; text-decoration: none; color: var(--ink); font-family: system-ui, sans-serif; font-size: 0.92rem; transition: border-color 0.15s, box-shadow 0.15s; }
+  .box-link:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(15,94,168,0.12); }
+  .box-link .sym { font-size: 1.15rem; margin-right: 8px; }
+  @media (max-width: 640px) { .home-grid { grid-template-columns: 1fr; } .home-grid img.photo { width: 180px; height: 180px; } }
+
+  /* ===== Topic layout (Research, Experiments): all topics on one page ===== */
+  .topic-layout { display: grid; grid-template-columns: 250px 1fr; gap: 34px; align-items: start; }
+  @media (max-width: 760px) { .topic-layout { grid-template-columns: 1fr; } }
+  .topic-nav { position: sticky; top: 64px; display: flex; flex-direction: column; gap: 8px; font-family: system-ui, sans-serif; }
+  .topic-nav a { text-align: left; background: none; border: 1px solid transparent; border-left: 3px solid var(--line); padding: 10px 12px; font-size: 0.9rem; color: var(--muted); text-decoration: none; line-height: 1.4; }
+  .topic-nav a:hover { color: var(--accent); }
+  .topic-nav a.active { color: var(--ink); font-weight: 600; border-left-color: var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .topic-section { scroll-margin-top: 72px; margin-bottom: 48px; }
+  .topic-section h3 { font-family: system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+  .subtopic { display: grid; grid-template-columns: 300px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .subtopic:first-of-type { border-top: none; }
+  .subtopic .imgbox { width: 100%; aspect-ratio: 4/3; border: 1px solid var(--line); border-radius: 10px; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 10px; }
+  .subtopic img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .subtopic h4 { font-family: system-ui, sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+  .subtopic p { font-size: 0.92rem; color: var(--ink); }
+  .related { margin-top: 10px; padding: 12px 16px; background: var(--accent-soft); border-radius: 10px; font-family: system-ui, sans-serif; font-size: 0.85rem; }
+  .related .rel-title { font-weight: 600; color: var(--accent); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.07em; margin-bottom: 4px; }
+  .related ul { margin-left: 18px; }
+  .related li { margin: 3px 0; }
+  .related .first-me { font-weight: 700; text-decoration: underline; }
+  @media (max-width: 640px) { .subtopic { grid-template-columns: 1fr; } }
+
+  /* ===== Code ===== */
+  .code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .code-card { border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+  .code-card .imgbox { width: 100%; height: 160px; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 10px; }
+  .code-card img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .code-card .body { padding: 14px 16px; }
+  .code-card h3 { font-family: system-ui, sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+  .code-card p { font-size: 0.88rem; color: var(--muted); }
+
+  /* ===== Publications ===== */
+  .pub-item { display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .pub-item img.cover { width: 92px; height: 118px; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; flex-shrink: 0; }
+  .pub-item .num { font-family: system-ui, sans-serif; color: var(--muted); font-size: 0.85rem; width: 24px; flex-shrink: 0; padding-top: 2px; }
+  .pub-item .title { font-weight: 600; font-size: 1rem; }
+  .pub-item .authors { font-size: 0.86rem; color: var(--muted); }
+  .pub-item .authors .me { font-weight: 700; color: var(--ink); }
+  .pub-item .venue { font-family: system-ui, sans-serif; font-size: 0.82rem; font-style: italic; color: var(--ink); margin-top: 2px; }
+  .pub-item .actions, .outreach-item .actions { margin-top: 6px; display: flex; gap: 8px; font-family: system-ui, sans-serif; font-size: 0.78rem; }
+  .pub-item .actions a, .outreach-item .actions a { text-decoration: none; border: 1px solid var(--accent); color: var(--accent); padding: 3px 10px; border-radius: 999px; }
+  .pub-item .actions a:hover, .outreach-item .actions a:hover { background: var(--accent); color: #fff; }
+  .pub-item .tag { font-family: system-ui, sans-serif; font-size: 0.72rem; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; margin-left: 8px; font-style: normal; }
+  .outreach-item { padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.94rem; }
+  .outreach-item .what { font-weight: 600; }
+  .outreach-item .where { color: var(--muted); font-size: 0.88rem; }
+
+  /* ===== Teaching ===== */
+  .teach-item { display: grid; grid-template-columns: 90px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .teach-item:first-of-type { border-top: none; }
+  .teach-item .year { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--accent); font-weight: 600; white-space: nowrap; padding-top: 2px; }
+  .teach-item .course-title { font-family: system-ui, sans-serif; font-weight: 700; font-size: 0.98rem; }
+  .teach-item .institution { font-family: system-ui, sans-serif; font-size: 0.9rem; color: var(--ink); }
+  .teach-item .meta { font-family: system-ui, sans-serif; font-size: 0.8rem; color: var(--muted); margin: 3px 0 6px; }
+  .teach-item .desc { font-size: 0.9rem; color: var(--muted); }
+  .teach-total { font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+  @media (max-width: 560px) { .teach-item { grid-template-columns: 1fr; gap: 2px; } }
+
+  /* ===== CV tab ===== */
+  .cv-entry { display: grid; grid-template-columns: 150px 130px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); align-items: center; }
+  .cv-entry.no-logo { grid-template-columns: 150px 1fr; }
+  .cv-entry .when { font-family: system-ui, sans-serif; font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+  .cv-entry .logos { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .cv-entry .logos img { width: 120px; max-height: 110px; object-fit: contain; }
+  .cv-entry .what { font-family: system-ui, sans-serif; font-size: 0.92rem; }
+  .cv-entry .what b { display: block; font-size: 0.95rem; }
+  .cv-entry .what .detail { color: var(--muted); font-size: 0.84rem; }
+  .cv-entry .detail ul { margin: 4px 0 0 18px; }
+  .cv-entry .detail li { margin: 2px 0; }
+  @media (max-width: 560px) { .cv-entry, .cv-entry.no-logo { grid-template-columns: 1fr; gap: 4px; } }
+
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 48px; font-family: system-ui, sans-serif; font-size: 0.82rem; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="header-row">
+      <h1>Oscar Demeulenaere</h1>
+      <div class="contact-row">
+        <span title="Location">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          Paris
+        </span>
+        <a href="mailto:oscar.demeulenaere@espci.fr">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5.02-8-5.02V6l8 5 8-5v2.24z"/></svg>
+          Email
+        </a>
+        <a href="https://linkedin.com/in/oscar-demeulenaere" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/OscarDemeu" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a href="https://scholar.google.com/citations?user=ryEu4k0AAAAJ&hl=en" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+          Google Scholar
+        </a>
+        <a href="https://orcid.org/0000-0003-4492-5024" target="_blank">
+          <svg class="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><text x="6.4" y="16.2" font-size="11.5">iD</text></svg>
+          ORCID
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <a href="#home" class="active">Home</a>
+    <a href="#research">Research</a>
+    <a href="#experiments">Lab experiments</a>
+    <a href="#code">Code</a>
+    <a href="#publications">Publications</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#cv">CV</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="panel active">
+    <div class="home-grid">
+      <img class="photo" src="Home/my%20photo.jpg" alt="Oscar Demeulenaere" />
+      <div>
+        <div class="about-title">About me</div>
+        <p>I work at the interface of physics and medicine, bringing concepts from physics (acoustic metamaterials, holography, super-resolution) to innovate in medical imaging (3D ultrafast ultrasound, shear wave elastography, microcirculation imaging...).</p>
+        <div class="box-grid">
+          <a class="box-link" href="#research"><span class="sym">🔬</span>Explore my research</a>
+          <a class="box-link" href="#experiments"><span class="sym">🧪</span>Some lab experiments</a>
+          <a class="box-link" href="#code"><span class="sym">💻</span>What I code</a>
+          <a class="box-link" href="#publications"><span class="sym">📄</span>My publications</a>
+          <a class="box-link" href="#teaching"><span class="sym">🎓</span>My teaching</a>
+          <a class="box-link" href="#cv"><span class="sym">📋</span>My CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section id="research" class="panel">
+    <h2>Research</h2>
+    <div class="topic-layout">
+      <div class="topic-nav" id="research-nav">
+        <a class="active" href="#res-1">Image entire organs with very high frame rate ultrasound</a>
+        <a href="#res-2">Making holograms out of sound</a>
+        <a href="#res-3">Improving electronics of transducers</a>
+      </div>
+      <div>
+        <div id="res-1" class="topic-section">
+          <h3>Image entire organs thanks to very high frame rate ultrasound imaging</h3>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Research/3D_ULM_brain2.png" alt="3D ULM of the brain" /></div>
+            <div>
+              <h4>3D Ultrasound Localization Microscopy — brain</h4>
+              <p>Ultrasound Localization Microscopy (ULM) turns microbubbles traveling in blood vessels into super-resolved maps of the microvasculature. In 3D, it can image the entire mouse brain through the skull, resolving vessels down to a few micrometers — an "ultrasound angiography" of the whole organ.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Research/3D_ULM_heart2.png" alt="3D ULM of the heart" /></div>
+            <div>
+              <h4>3D ULM — heart and coronaries</h4>
+              <p>The beating heart is the ultimate challenge: tissue moves fast, and the coronary vessels move with it. I developed 3D ULM sequences and motion correction methods to image the coronary microcirculation of the beating heart, opening the way to a non-ionizing, non-invasive coronary angiography.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Research/swe3d_heart_planewave.png" alt="3D shear wave elastography" /></div>
+            <div>
+              <h4>3D Shear Wave Elastography (SWE)</h4>
+              <p>Ultrafast ultrasound can also measure tissue stiffness: a push generates a shear wave, and imaging it at thousands of frames per second in 3D maps the mechanical properties of the entire heart — a marker of many cardiac diseases.</p>
+            </div>
+          </div>
+
+          <div class="related">
+            <div class="rel-title">Related papers</div>
+            <ul>
+              <li><span class="first-me">Demeulenaere</span> et al. — <a href="https://doi.org/10.1016/j.ebiom.2022.103995" target="_blank">In vivo whole brain microvascular imaging in mice using transcranial 3D ULM</a>, eBioMedicine 2022 <em>(journal cover)</em></li>
+              <li><span class="first-me">Demeulenaere</span> et al. — <a href="https://doi.org/10.1016/j.jcmg.2022.02.008" target="_blank">Coronary Flow Assessment Using 3-Dimensional Ultrafast ULM</a>, JACC: Cardiovascular Imaging 2022</li>
+              <li><span class="first-me">Demeulenaere</span> et al. — <a href="https://doi.org/10.1016/j.ebiom.2023.104727" target="_blank">Assessment of coronary microcirculation alterations in a porcine model of no-reflow using ULM</a>, eBioMedicine 2023</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="res-2" class="topic-section">
+          <h3>Making holograms out of sound</h3>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Research/ultrasonic%20metamaterial.png" alt="Ultrasonic metamaterial" /></div>
+            <div>
+              <h4>Ultrasonic metamaterials</h4>
+              <p>By microstructuring glass, we built the first low-loss acoustic metamaterial working at MHz ultrasound frequencies. Sound waves travel through engineered unit cells that reshape the wavefront, in the same way optical metamaterials bend light.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Research/acoustic%20holography.png" alt="Acoustic holography" /></div>
+            <div>
+              <h4>Acoustic holography</h4>
+              <p>An acoustic hologram is a phase plate whose local thickness delays the wave so that the transmitted field interferes into the desired pattern. I know how to design and fabricate them: the profile is computed numerically, then 3D printed (SLA) at the scale of the ultrasound wavelength.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Research/dynamic_wavefronts_3d.png" alt="Dynamic wavefront shaping" /></div>
+            <div>
+              <h4>Dynamic wavefront shaping</h4>
+              <p>A static hologram prints one wavefront; the next step is making it reconfigurable. I work on devices and materials that can switch and steer ultrasonic wavefronts dynamically, toward a programmable "spatial sound modulator" for ultrasound.</p>
+            </div>
+          </div>
+
+          <div class="related">
+            <div class="rel-title">Related papers</div>
+            <ul>
+              <li><span class="first-me">Demeulenaere</span> et al. — <a href="https://doi.org/10.1126/sciadv.aef0666" target="_blank">Ultrasonic metamaterial at MHz frequencies using microstructured glass</a>, Science Advances 2026</li>
+              <li><span class="first-me">Demeulenaere</span> et al. — <a href="https://acousticstoday.org/shaping-ultrasonic-wavefronts-dynamically-oscar-demeulenaere-athanasios-g-athanassiadis-and-peer-fischer/" target="_blank">Shaping Ultrasonic Wavefronts Dynamically</a>, Acoustics Today 2026 (invited)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="res-3" class="topic-section">
+          <h3>Improving electronics of transducers</h3>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Research/rca_addressing_3D.png" alt="Row column addressing" /></div>
+            <div>
+              <h4>Row–column addressing</h4>
+              <p>A transducer with N×N elements for 3D ultrasound imaging would need N² electronic channels. Row–column addressing reads the same matrix with only 2N channels. I worked on curved RCA transducers that make this trick work for cardiac imaging.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Research/mux_addressing_3D.png" alt="Multiplexing addressing" /></div>
+            <div>
+              <h4>Multiplexing addressing</h4>
+              <p>Another way to cut the channel count: time-multiplexing, where one acquisition chain is shared across many elements. I push these architectures toward 3D ultrafast imaging with the largest arrays available.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Research/optical%20control%20of%20transducer.png" alt="Optical control of transducers" /></div>
+            <div>
+              <h4>Optical control of transducers</h4>
+              <p>Phased arrays normally need dedicated electronics behind every element. We showed that light can replace them: each transducer element carries a light-responsive analog phase shifter, so a single power source and a pattern of light set the acoustic phase across the array. For now this approach works on transmit — shaping ultrasound fields for holography and particle manipulation, not yet for imaging.</p>
+            </div>
+          </div>
+
+          <div class="related">
+            <div class="rel-title">Related papers</div>
+            <ul>
+              <li>Caudoux et al. — <a href="https://doi.org/10.1109/TMI.2024.3391689" target="_blank">Curved Toroidal Row Column Addressed Transducer for 3D Ultrafast Ultrasound Imaging</a>, IEEE TMI 2024</li>
+              <li>Caudoux et al. — <a href="https://doi.org/10.1109/TUSON.2026.3680661" target="_blank">3-D Ultrafast Imaging Using a 3072-Element Matrix Array</a>, IEEE Trans. Ultrasonics 2026</li>
+              <li>Goyal et al. — <a href="https://doi.org/10.1038/s41467-025-63517-9" target="_blank">All-optically controlled phased-array for ultrasonics</a>, Nature Communications 2025</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LAB EXPERIMENTS ============ -->
+  <section id="experiments" class="panel">
+    <h2>Lab experiments</h2>
+    <p style="margin-bottom:16px;">Below is the bunch of experiments I run for my research, from microfabrication to optics.</p>
+    <div class="topic-layout">
+      <div class="topic-nav" id="exp-nav">
+        <a class="active" href="#exp-1">Microfabrication</a>
+        <a href="#exp-2">Acoustics</a>
+        <a href="#exp-3">Optics</a>
+      </div>
+      <div>
+        <div id="exp-1" class="topic-section" style="margin-bottom:24px;">
+          <h3>Microfabrication</h3>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Experiments/3D_printing.jpg" alt="3D printing" /></div>
+            <div>
+              <h4>3D printing (SLA, FDM)</h4>
+              <p>I use FDM for everyday lab work — holders, clamps, custom parts... — and SLA for 3D printed holograms and finer pieces such as molds.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Experiments/Photolithography_lab_in_the_LCN_cleanroom.jpg" alt="Clean room" /></div>
+            <div>
+              <h4>Clean room</h4>
+              <p>I have experience in clean room work (photolithography, spin coating, ...), from microfluidics to interdigital transducers on silicon wafers for surface acoustic waves.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Experiments/microfluidic_chip.jpg" alt="Microfluidics" /></div>
+            <div>
+              <h4>Microfluidics</h4>
+              <p>I make PDMS microfluidic chips to study particle manipulation with small acoustic devices.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="exp-2" class="topic-section" style="margin-bottom:24px;">
+          <h3>Acoustics</h3>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Experiments/hydrophone_scan_simple.png" alt="Hydrophone measurement" /></div>
+            <div>
+              <h4>Hydrophone measurement</h4>
+              <p>To characterize transducers and acoustic holograms, I scan acoustic fields point by point with a needle hydrophone and a 3-axis motor in a water tank.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Experiments/time%20of%20flight%20measurement.jpg" alt="Time of flight measurement" /></div>
+            <div>
+              <h4>Time-of-flight measurement</h4>
+              <p>To extract sound speed, thickness and acoustic properties of materials, I use pulse-echo timing, a very simple but precise method.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Experiments/IDT.jpg" alt="Interdigital transducer" /></div>
+            <div>
+              <h4>Interdigital transducers</h4>
+              <p>Interdigital transducers (IDTs) excite surface acoustic waves on a piezoelectric substrate. I design and fabricate them on silicon wafers and use them to study surface acoustic waves.</p>
+            </div>
+          </div>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Experiments/ultrasound_transducer.png" alt="Ultrasound imaging" /></div>
+            <div>
+              <h4>Ultrasound imaging</h4>
+              <p>I design imaging sequences and run them on preclinical or clinical ultrasound experiments on research scanners. I have experience with most recently developed ultrasound imaging modes (ultrafast Doppler, ULM, SWE).</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="exp-3" class="topic-section" style="margin-bottom:24px;">
+          <h3>Optics</h3>
+
+          <div class="subtopic">
+            <div class="imgbox"><img src="Experiments/Laser%20Vibrometry.JPG" alt="Laser vibrometry" /></div>
+            <div>
+              <h4>Laser vibrometry</h4>
+              <p>A laser Doppler vibrometer measures vibrations without contact. I use it to characterize transducers and metamaterials — and I developed an open-source Python package to control Polytec vibrometers: <a href="https://github.com/OscarDemeu/polytec-vibrometer-py" target="_blank">polytec-vibrometer-py</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CODE ============ -->
+  <section id="code" class="panel">
+    <h2>Code</h2>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="imgbox"><img src="Code/Lab%20and%20acoustics%20tools@2x.png" alt="Tools for researchers" /></div>
+        <div class="body">
+          <h3>Tools for researchers</h3>
+          <p>Python packages born in the lab: designing interdigital transducers, driving motor stages, automating measurement setups. <a href="https://github.com/OscarDemeu" target="_blank">See my GitHub →</a></p>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="imgbox"><img src="Code/GPU%20computation.png" alt="GPU computation" /></div>
+        <div class="body">
+          <h3>GPU computation</h3>
+          <p>Ultrafast ultrasound means tens of thousands of frames per second. I write CUDA code so that beamforming (reconstructing the image from raw channel data) keeps as fast as possible.</p>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="imgbox"><img src="Code/Local%20AI.png" alt="Local AI" /></div>
+        <div class="body">
+          <h3>Local AI</h3>
+          <p>After several years of coding manually, I now use agentic AI to ship code. I also have a strong interest in local LLMs, regularly trying new open-source models and inference engines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications" class="panel">
+    <h2>Publications</h2>
+
+    <div class="pub-block">
+      <h3 style="font-family:system-ui,sans-serif; font-size:1.05rem; margin-bottom:10px;">Peer-Reviewed Papers</h3>
+
+      <div class="pub-item" style="border-top:none;">
+        <div class="num">1.</div>
+        <img class="cover" src="Publications/cover.png" alt="eBioMedicine cover featuring this work" />
+        <div>
+          <div class="title">In vivo whole brain microvascular imaging in mice using transcranial 3D Ultrasound Localization Microscopy</div>
+          <div class="authors"><span class="me">O. Demeulenaere</span>*, A. Bertolo*, S. Pezet, N. Ialy-Radio, B. Osmanski, C. Papadacci, M. Tanter, T. Deffieux, M. Pernot</div>
+          <div class="venue">eBioMedicine, 2022 — <span class="tag">Journal cover</span><span class="tag">Co-first authors</span></div>
+          <div class="actions"><a href="https://doi.org/10.1016/j.ebiom.2022.103995" target="_blank">DOI</a></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="num">2.</div>
+        <div>
+          <div class="title">3D non-rigid motion correction using Doppler-regularized optical flow for coronary ultrasound localization microscopy in beating heart</div>
+          <div class="authors">B. Rideau, <span class="me">O. Demeulenaere</span>, P. Mateo, A. Dizeux, M. Tanter, C. Papadacci, M. Pernot</div>
+          <div class="venue">Physics in Medicine &amp; Biology, 2026</div>
+          <div class="actions"><a href="https://doi.org/10.1088/1361-6560/aebdfd" target="_blank">DOI</a></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="num">3.</div>
+        <div>
+          <div class="title">Ultrasonic metamaterial at MHz frequencies using microstructured glass</div>
+          <div class="authors"><span class="me">O. Demeulenaere</span>, N. Ustimenko, A. G. Athanassiadis, L. Gulati, C. Rockstuhl, P. Fischer</div>
+          <div class="venue">Science Advances, 2026</div>
+          <div class="actions"><a href="https://doi.org/10.1126/sciadv.aef0666" target="_blank">DOI</a></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="num">4.</div>
+        <div>
+          <div class="title">In vivo microvascular flow quantification in the mouse brain using row–column ultrasound localization microscopy and directed graph analysis</div>
+          <div class="authors">A. Bertolo, J. Ferrier, <span class="me">O. Demeulenaere</span>, A. Dizeux, T. Delaporte, B. Osmanski, M. Tanter, M. Pernot, T. Deffieux</div>
+          <div class="venue">Journal of Cerebral Blood Flow &amp; Metabolism, 2026</div>
+          <div class="actions"><a href="https://doi.org/10.1177/0271678X261438569" target="_blank">DOI</a></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="num">5.</div>
+        <div>
+          <div class="title">3-D Ultrafast Imaging Using a 3072-Element Matrix Array</div>
+          <div class="authors">M. Caudoux, B. Guérif, <span class="me">O. Demeulenaere</span>, P. Matéo, A. Bizé, L. Sambin, A. Houdouin, F. Segura, M. Tanter, C. Papadacci, B. Ghaleh, M. Pernot</div>
+          <div class="venue">IEEE Transactions on Ultrasonics, 2026</div>
+          <div class="actions"><a href="https://doi.org/10.1109/TUSON.2026.3680661" target="_blank">DOI</a></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="num">6.</div>
+        <div>
+          <div class="title">All-optically controlled phased-array for ultrasonics</div>
+          <div class="authors">R. Goyal, <span class="me">O. Demeulenaere</span>, M. Fournelle, A. G. Athanassiadis, P. Fischer</div>
+          <div class="venue">Nature Communications, 2025</div>
+          <div class="actions"><a href="https://doi.org/10.1038/s41467-025-63517-9" target="_blank">DOI</a></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="num">7.</div>
+        <div>
+          <div class="title">Curved Toroidal Row Column Addressed Transducer for 3D Ultrafast Ultrasound Imaging</div>
+          <div class="authors">M. Caudoux, <span class="me">O. Demeulenaere</span>, J. Porée, J. Sauvage, P. Mateo, B. Ghaleh, M. Flesch, G. Ferin, M. Tanter, T. Deffieux, C. Papadacci, M. Pernot</div>
+          <div class="venue">IEEE Transactions on Medical Imaging, 2024</div>
+          <div class="actions"><a href="https://doi.org/10.1109/TMI.2024.3391689" target="_blank">DOI</a></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="num">8.</div>
+        <div>
+          <div class="title">Assessment of coronary microcirculation alterations in a porcine model of no-reflow using ultrasound localization microscopy: a proof of concept study</div>
+          <div class="authors"><span class="me">O. Demeulenaere</span>, P. Mateo, R. Ferrera, P.-M. Chiaroni, A. Bizé, J. Dai, L. Sambin, R. Gallet, M. Tanter, C. Papadacci, B. Ghaleh, M. Pernot</div>
+          <div class="venue">eBioMedicine, 2023</div>
+          <div class="actions"><a href="https://doi.org/10.1016/j.ebiom.2023.104727" target="_blank">DOI</a></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="num">9.</div>
+        <div>
+          <div class="title">Coronary Flow Assessment Using 3-Dimensional Ultrafast Ultrasound Localization Microscopy</div>
+          <div class="authors"><span class="me">O. Demeulenaere</span>, Z. Sandoval, P. Mateo, A. Dizeux, O. Villemain, R. Gallet, B. Ghaleh, T. Deffieux, C. Deméné, M. Tanter, C. Papadacci, M. Pernot</div>
+          <div class="venue">JACC: Cardiovascular Imaging, 2022</div>
+          <div class="actions"><a href="https://doi.org/10.1016/j.jcmg.2022.02.008" target="_blank">DOI</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-block" style="margin-top:36px;">
+      <h3 style="font-family:system-ui,sans-serif; font-size:1.05rem; margin-bottom:10px;">Patents</h3>
+      <div class="pub-item" style="border-top:none;">
+        <div class="num">1.</div>
+        <div>
+          <div class="title">Thermal Spatial Sound Modulator and Method for Sound Modulation</div>
+          <div class="authors">P. Fischer, A. Athanassiadis, <span class="me">O. Demeulenaere</span>, R. Goyal — WO2025191513A1, 2025</div>
+          <div class="actions"><a href="https://patents.google.com/patent/WO2025191513A1" target="_blank">Patent</a></div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="num">2.</div>
+        <div>
+          <div class="title">Method and apparatus for ultrasonic evaluation of an isolated organ</div>
+          <div class="authors">M. Pernot, M. Tanter, <span class="me">O. Demeulenaere</span>, C. Papadacci, O. Pedreira, R. Ferrera — US20250224513A1, 2025</div>
+          <div class="actions"><a href="https://patents.google.com/patent/US20250224513A1" target="_blank">Patent</a></div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="num">3.</div>
+        <div>
+          <div class="title">3-D Ultrasound Coronarography, a non-ionizing and non-invasive technology for multi-scale anatomical and functional imaging of coronary circulation</div>
+          <div class="authors">M. Pernot, M. Tanter, C. Papadacci, <span class="me">O. Demeulenaere</span> — US12408890B2, 2025</div>
+          <div class="actions"><a href="https://patents.google.com/patent/US12408890B2" target="_blank">Patent</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-block" style="margin-top:36px;">
+      <h3 style="font-family:system-ui,sans-serif; font-size:1.05rem; margin-bottom:10px;">Invited Contributions to Professional / Scientific Journals</h3>
+      <div class="pub-item" style="border-top:none;">
+        <div class="num">1.</div>
+        <div>
+          <div class="title">Shaping Ultrasonic Wavefronts Dynamically</div>
+          <div class="authors"><span class="me">O. Demeulenaere</span>, A. G. Athanassiadis, P. Fischer</div>
+          <div class="venue">Acoustics Today, Fall 2026 — invited<span class="tag">Invited</span></div>
+          <div class="actions"><a href="https://acousticstoday.org/shaping-ultrasonic-wavefronts-dynamically-oscar-demeulenaere-athanasios-g-athanassiadis-and-peer-fischer/" target="_blank">Link</a></div>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="num">2.</div>
+        <div>
+          <div class="title">Sound, sculpted in glass</div>
+          <div class="authors"><span class="me">O. Demeulenaere</span>, A. Athanassiadis, P. Fischer, J. Schell</div>
+          <div class="venue">Polytec Magazine, Nov. 2026 — invited<span class="tag">Invited</span></div>
+          <div class="actions"><a href="https://magazine.polytec.com/en/sound-sculpted-in-glass" target="_blank">Link</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-block" style="margin-top:36px;">
+      <h3 style="font-family:system-ui,sans-serif; font-size:1.05rem; margin-bottom:10px;">Science outreach</h3>
+      <div class="outreach-item" style="border-top:none;">
+        <div class="what">Featured in a science outreach video on the Scilabus YouTube channel: "La vision surhumaine est là (mieux que l'IA)" (2023)</div>
+        <div class="where">Explaining super-resolution ultrasound to a general audience</div>
+        <div class="actions"><a href="https://www.youtube.com/watch?v=5VxaoK36mCQ" target="_blank">Watch the video</a></div>
+      </div>
+      <div class="outreach-item">
+        <div class="what">"Des microbulles et des ultrasons pour mettre cœur et cerveau à nu" by Soline Roy — Le Figaro (2022)</div>
+        <div class="where">Interviewed in the science section of the French newspaper</div>
+        <div class="actions"><a href="https://www.lefigaro.fr/sciences/des-microbulles-et-des-ultrasons-pour-mettre-coeur-et-cerveau-a-nu-20220516" target="_blank">Read the article</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEACHING ============ -->
+  <section id="teaching" class="panel">
+    <h2>Teaching</h2>
+    <div class="teach-total">77 hours across subject areas, levels of study, and institutions, in seminar and laboratory sessions, in French and English.</div>
+
+    <div class="teach-item">
+      <div class="year">2026</div>
+      <div>
+        <div class="course-title">Oral examinations ("khôlles") in Physics and Chemistry</div>
+        <div class="institution">Lycée Fénelon — classes préparatoires, MPSI</div>
+        <div class="meta">B.Sc. level · French · 9 h</div>
+        <div class="desc">Weekly one-hour oral examinations ("khôlles") for groups of three students, in physics (optics, dynamics, circuits, energetics) and chemistry (equilibria, acid–base reactions, kinetics, redox).</div>
+      </div>
+    </div>
+
+    <div class="teach-item">
+      <div class="year">2025</div>
+      <div>
+        <div class="course-title">Computer Science Project Unit (Core Curriculum)</div>
+        <div class="institution">Mines Paris – PSL</div>
+        <div class="meta">B.Sc. Year 3 · French · 20 h</div>
+        <div class="desc">Proposed and supervised a computer science project for 4 students: synchronizing hardware pieces into a laboratory measurement instrument, in Python and object-oriented programming, up to a documented codebase.</div>
+      </div>
+    </div>
+
+    <div class="teach-item">
+      <div class="year">2025</div>
+      <div>
+        <div class="course-title">Practical course on microfabrication and microfluidics — "Creative Lab"</div>
+        <div class="institution">IMSEAM, Heidelberg University</div>
+        <div class="meta">M.Sc. Year 1 · English · 18 h</div>
+        <div class="desc">Hands-on course on the whole process to create microfluidic chips: channel design, photomasks, spin coating, lithography, soft-lithography molding, bonding, and interfacing with pumps.</div>
+      </div>
+    </div>
+
+    <div class="teach-item">
+      <div class="year">2024/2025</div>
+      <div>
+        <div class="course-title">Exercise classes — "Nanosystems" module</div>
+        <div class="institution">IMSEAM, Heidelberg University</div>
+        <div class="meta">M.Sc. Year 1 · English · 12 h</div>
+        <div class="desc">Exercise classes for the M.Sc. module "Nanosystems": fluids at small scales, active matter, nano-optics, nanoparticle synthesis, nanofabrication, and nanomedicine. Prepared the exercises and presented the solutions.</div>
+      </div>
+    </div>
+
+    <div class="teach-item">
+      <div class="year">2020</div>
+      <div>
+        <div class="course-title">Mathematics and Statistics Tutorials</div>
+        <div class="institution">Panthéon-Assas University</div>
+        <div class="meta">B.Sc. Year 1 · French · 18 h</div>
+        <div class="desc">Tutorials in mathematics and statistics for first-year Bachelor students in economics and management.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:36px;">
+      <h2>Science outreach</h2>
+      <div class="outreach-item" style="border-top:none;">
+        <div class="what">Featured in a science outreach video on the Scilabus YouTube channel: "La vision surhumaine est là (mieux que l'IA)" (2023)</div>
+        <div class="where">Explaining super-resolution ultrasound to a general audience</div>
+        <div class="actions"><a href="https://www.youtube.com/watch?v=5VxaoK36mCQ" target="_blank">Watch the video</a></div>
+      </div>
+      <div class="outreach-item">
+        <div class="what">"Des microbulles et des ultrasons pour mettre cœur et cerveau à nu" by Soline Roy — Le Figaro (2022)</div>
+        <div class="where">Interviewed in the science section of the French newspaper</div>
+        <div class="actions"><a href="https://www.lefigaro.fr/sciences/des-microbulles-et-des-ultrasons-pour-mettre-coeur-et-cerveau-a-nu-20220516" target="_blank">Read the article</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CV ============ -->
+  <section id="cv" class="panel">
+    <h2>Positions</h2>
+    <div class="cv-entry">
+      <div class="when">2026 – present</div>
+      <div class="logos"><img src="CV/InsermSeul_Rvb__noir.png" alt="Inserm" /></div>
+      <div class="what"><b>Physics for Medicine</b>
+        <span class="detail">Postdoctoral researcher — <i>ESPCI</i> / <i>CNRS</i> / <i>Inserm</i>, Paris. Ultrafast 3D Shear Wave Elastography (SWE) for cardiac applications; ultrasound imaging sequence development for clinical practice.</span>
+      </div>
+    </div>
+    <div class="cv-entry">
+      <div class="when">2023 – 2025</div>
+      <div class="logos">
+        <img src="CV/Max%20Planck%20Institute.png" alt="Max Planck Institute" />
+        <img src="CV/Heidelberg%20University.png" alt="Heidelberg University" />
+      </div>
+      <div class="what"><b>Micro, Nano &amp; Molecular Systems</b>
+        <span class="detail">Postdoctoral researcher — <i>Uni Heidelberg</i> &amp; <i>MPI</i> for Medical Research. Ultrasound holography, metamaterials, dynamic wavefront control. IDT manufacturing, photolithography, microfluidics, laser vibrometry.</span>
+      </div>
+    </div>
+    <div class="cv-entry">
+      <div class="when">2023</div>
+      <div class="logos"><img src="CV/InsermSeul_Rvb__noir.png" alt="Inserm" /></div>
+      <div class="what"><b>Physics for Medicine</b>
+        <span class="detail">Postdoctoral researcher — <i>ESPCI</i> / <i>CNRS</i> / <i>Inserm</i>, Paris. Addressing optimization of a transducer for 3D cardiac ultrasound imaging; simulation of 3D acoustic wavefront propagation.</span>
+      </div>
+    </div>
+    <div class="cv-entry">
+      <div class="when">2019 – 2022</div>
+      <div class="logos"><img src="CV/PSL%20university.png" alt="PSL University" /></div>
+      <div class="what"><b>Physics for Medicine</b>
+        <span class="detail">Ph.D. student — <i>ESPCI</i> – PSL University, Paris. 3D Ultrasound Localization Microscopy of the coronary microcirculation of the beating heart, as a new ultrasound coronary angiography.</span>
+      </div>
+    </div>
+
+    <h2 style="margin-top:36px;">Education</h2>
+    <div class="cv-entry no-logo">
+      <div class="when">2019 – 2022</div>
+      <div class="what"><b>Ph.D. in Acoustics — ESPCI – PSL University</b>
+        <span class="detail">Biomedical acoustics. Thesis: 3D ultrafast ultrasound imaging and super-resolution.</span>
+      </div>
+    </div>
+    <div class="cv-entry no-logo">
+      <div class="when">2016 – 2019</div>
+      <div class="what"><b>M.Sc. — École Nationale Supérieure des Mines de Paris</b>
+        <span class="detail">Majors: Physics and Computer Science.
+          <ul>
+            <li><i>Semester abroad</i> at Universidade Federal do Rio de Janeiro, Brazil (2016)</li>
+            <li><i>Gap year</i> with internships abroad, UK and Senegal (2017)</li>
+          </ul>
+        </span>
+      </div>
+    </div>
+    <div class="cv-entry no-logo">
+      <div class="when">2013 – 2015</div>
+      <div class="what"><b>B.Sc. — Classes préparatoires Saliège, Toulouse</b>
+        <span class="detail">Two-year intensive undergraduate program. Majors: Physics, Mathematics, Computer Science, Chemistry.</span>
+      </div>
+    </div>
+
+    <h2 style="margin-top:36px;">Awards, fellowships and grants</h2>
+    <div class="cv-entry no-logo">
+      <div class="when">01/2025</div>
+      <div class="what"><b>Deutsche Forschungsgemeinschaft (DFG) grant — €100,000</b>
+        <span class="detail">"Programmable ultrafast multichannel ultrasound transmitter and receiver". Wrote the technical section of the proposal; purchased a research ultrasound system. <a href="https://app.dimensions.ai/details/grant/grant.14715724" target="_blank">→ link</a></span>
+      </div>
+    </div>
+    <div class="cv-entry no-logo">
+      <div class="when">03/2022</div>
+      <div class="what"><b>Young Investigator Award — EMIM 2022</b>
+        <span class="detail"><a href="https://e-smi.eu/meetings/emim/" target="_blank">EMIM</a> (European Molecular Imaging Meeting), 2nd prize as finalist of the Young Investigator Award (oral presentation). <a href="https://e-smi.eu/meetings/emim/past-meetings/2022-2/awards/" target="_blank">→ link</a></span>
+      </div>
+    </div>
+    <div class="cv-entry no-logo">
+      <div class="when">08/2021</div>
+      <div class="what"><b>Poster award — EMIM 2021</b>
+        <span class="detail">1st prize, poster session "New methods &amp; methodology in neuroimaging", at the <a href="https://e-smi.eu/meetings/emim/" target="_blank">EMIM</a> (European Molecular Imaging Meeting). <a href="https://e-smi.eu/meetings/emim/past-meetings/emim-2021/awards/" target="_blank">→ link</a></span>
+      </div>
+    </div>
+    <div class="cv-entry no-logo">
+      <div class="when">12/2020</div>
+      <div class="what"><b>Young Investigator Award, Basic Science — EACVI Best of Imaging 2020</b>
+        <span class="detail">1st prize (oral presentation), from the <a href="https://www.escardio.org/Subspecialty-communities/European-Association-of-Cardiovascular-Imaging" target="_blank">EACVI</a> (European Association of Cardiovascular Imaging). <a href="https://www.physicsformedicine.espci.fr/oscar-demeulenaere-receives-an-award-from-the-european-association-of-cardiovascular-imaging/" target="_blank">→ link</a></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Oscar Demeulenaere</span>
+    <span><a href="https://github.com/OscarDemeu" target="_blank" style="color:inherit">Built with GitHub Pages</a></span>
+  </div>
+</footer>
+
+<script>
+  /* Main tabs */
+  const tabs = document.querySelectorAll("nav.tabs a");
+  const panels = document.querySelectorAll(".panel");
+  function activateTab(id, scroll) {
+    const found = [...panels].some(p => p.id === id);
+    if (!found) id = "home";
+    panels.forEach(p => p.classList.toggle("active", p.id === id));
+    tabs.forEach(t => t.classList.toggle("active", t.getAttribute("href") === "#" + id));
+    if (scroll) window.scrollTo({ top: 0 });
+  }
+  tabs.forEach(t => t.addEventListener("click", e => {
+    e.preventDefault();
+    const id = t.getAttribute("href").slice(1);
+    history.replaceState(null, "", "#" + id);
+    activateTab(id, true);
+  }));
+  window.addEventListener("hashchange", () => {
+    const id = location.hash.slice(1);
+    if ([...panels].some(p => p.id === id)) activateTab(id, true);
+  });
+  activateTab(location.hash.slice(1) || "home", false);
+
+  /* Topic sub-navigation: track active section while scrolling */
+  function wireTopicNav(navId) {
+    const nav = document.getElementById(navId);
+    if (!nav) return;
+    const links = nav.querySelectorAll("a");
+    links.forEach(l => l.addEventListener("click", e => {
+      e.preventDefault();
+      const target = document.getElementById(l.getAttribute("href").slice(1));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      links.forEach(x => x.classList.toggle("active", x === l));
+    }));
+    const sections = [...nav.closest(".topic-layout").querySelectorAll(".topic-section")];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + en.target.id));
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    sections.forEach(s => observer.observe(s));
+  }
+  wireTopicNav("research-nav");
+  wireTopicNav("exp-nav");
+</script>
+
+</body>
+</html>
