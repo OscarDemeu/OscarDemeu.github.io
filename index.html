@@ -107,6 +107,7 @@
   .paper-item .actions, .outreach-item .actions { margin-top: 6px; display: flex; gap: 8px; font-family: system-ui, sans-serif; font-size: 0.78rem; }
   .paper-item .actions a, .outreach-item .actions a { text-decoration: none; border: 1px solid var(--accent); color: var(--accent); padding: 3px 10px; border-radius: 999px; }
   .paper-item .actions a:hover, .outreach-item .actions a:hover { background: var(--accent); color: #fff; }
+  .paper-item .venue a, .paper-item .authors a { text-decoration: none; border: 1px solid var(--accent); color: var(--accent); padding: 1px 8px; border-radius: 999px; font-style: normal; font-size: 0.72rem; margin-left: 6px; white-space: nowrap; }
   .paper-item .tag { font-family: system-ui, sans-serif; font-size: 0.72rem; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; margin-left: 8px; font-style: normal; }
   .outreach-item { padding: 12px 0; border-top: 1px solid var(--line); font-size: 0.94rem; }
   .outreach-item .what { font-weight: 600; }
@@ -456,8 +457,16 @@
   <!-- ============ PUBLICATIONS ============ -->
   <section id="publications" class="panel">
     <h2>Publications</h2>
+    <div class="topic-layout">
+      <div class="topic-nav" id="pub-nav">
+        <a class="active" href="#pub-1">Peer-Reviewed Papers</a>
+        <a href="#pub-2">Patents</a>
+        <a href="#pub-3">Invited Contributions to Scientific Journals</a>
+        <a href="#pub-4">Science outreach</a>
+      </div>
+      <div>
 
-    <div class="paper-block">
+      <div id="pub-1" class="topic-section" style="margin-bottom:24px;">
       <h3 style="font-family:system-ui,sans-serif; font-size:1.05rem; margin-bottom:10px;">Peer-Reviewed Papers</h3>
 
       <div class="paper-item" style="border-top:none;">
@@ -466,8 +475,7 @@
         <div>
           <div class="title">In vivo whole brain microvascular imaging in mice using transcranial 3D Ultrasound Localization Microscopy</div>
           <div class="authors"><span class="me">O. Demeulenaere</span>*, A. Bertolo*, S. Pezet, N. Ialy-Radio, B. Osmanski, C. Papadacci, M. Tanter, T. Deffieux, M. Pernot</div>
-          <div class="venue">eBioMedicine, 2022 — <span class="tag">Journal cover</span><span class="tag">Co-first authors</span></div>
-          <div class="actions"><a href="https://doi.org/10.1016/j.ebiom.2022.103995" target="_blank">DOI</a></div>
+          <div class="venue">eBioMedicine, 2022 — <span class="tag">Journal cover</span><span class="tag">Co-first authors</span> — <a href="https://doi.org/10.1016/j.ebiom.2022.103995" target="_blank">DOI</a></div>
         </div>
       </div>
 
@@ -476,8 +484,7 @@
         <div>
           <div class="title">3D non-rigid motion correction using Doppler-regularized optical flow for coronary ultrasound localization microscopy in beating heart</div>
           <div class="authors">B. Rideau, <span class="me">O. Demeulenaere</span>, P. Mateo, A. Dizeux, M. Tanter, C. Papadacci, M. Pernot</div>
-          <div class="venue">Physics in Medicine &amp; Biology, 2026</div>
-          <div class="actions"><a href="https://doi.org/10.1088/1361-6560/aebdfd" target="_blank">DOI</a></div>
+          <div class="venue">Physics in Medicine &amp; Biology, 2026 — <a href="https://doi.org/10.1088/1361-6560/aebdfd" target="_blank">DOI</a></div>
         </div>
       </div>
 
@@ -486,8 +493,7 @@
         <div>
           <div class="title">Ultrasonic metamaterial at MHz frequencies using microstructured glass</div>
           <div class="authors"><span class="me">O. Demeulenaere</span>, N. Ustimenko, A. G. Athanassiadis, L. Gulati, C. Rockstuhl, P. Fischer</div>
-          <div class="venue">Science Advances, 2026</div>
-          <div class="actions"><a href="https://doi.org/10.1126/sciadv.aef0666" target="_blank">DOI</a></div>
+          <div class="venue">Science Advances, 2026 — <a href="https://doi.org/10.1126/sciadv.aef0666" target="_blank">DOI</a></div>
         </div>
       </div>
 
@@ -496,8 +502,7 @@
         <div>
           <div class="title">In vivo microvascular flow quantification in the mouse brain using row–column ultrasound localization microscopy and directed graph analysis</div>
           <div class="authors">A. Bertolo, J. Ferrier, <span class="me">O. Demeulenaere</span>, A. Dizeux, T. Delaporte, B. Osmanski, M. Tanter, M. Pernot, T. Deffieux</div>
-          <div class="venue">Journal of Cerebral Blood Flow &amp; Metabolism, 2026</div>
-          <div class="actions"><a href="https://doi.org/10.1177/0271678X261438569" target="_blank">DOI</a></div>
+          <div class="venue">Journal of Cerebral Blood Flow &amp; Metabolism, 2026 — <a href="https://doi.org/10.1177/0271678X261438569" target="_blank">DOI</a></div>
         </div>
       </div>
 
@@ -506,8 +511,7 @@
         <div>
           <div class="title">3-D Ultrafast Imaging Using a 3072-Element Matrix Array</div>
           <div class="authors">M. Caudoux, B. Guérif, <span class="me">O. Demeulenaere</span>, P. Matéo, A. Bizé, L. Sambin, A. Houdouin, F. Segura, M. Tanter, C. Papadacci, B. Ghaleh, M. Pernot</div>
-          <div class="venue">IEEE Transactions on Ultrasonics, 2026</div>
-          <div class="actions"><a href="https://doi.org/10.1109/TUSON.2026.3680661" target="_blank">DOI</a></div>
+          <div class="venue">IEEE Transactions on Ultrasonics, 2026 — <a href="https://doi.org/10.1109/TUSON.2026.3680661" target="_blank">DOI</a></div>
         </div>
       </div>
 
@@ -516,8 +520,7 @@
         <div>
           <div class="title">All-optically controlled phased-array for ultrasonics</div>
           <div class="authors">R. Goyal, <span class="me">O. Demeulenaere</span>, M. Fournelle, A. G. Athanassiadis, P. Fischer</div>
-          <div class="venue">Nature Communications, 2025</div>
-          <div class="actions"><a href="https://doi.org/10.1038/s41467-025-63517-9" target="_blank">DOI</a></div>
+          <div class="venue">Nature Communications, 2025 — <a href="https://doi.org/10.1038/s41467-025-63517-9" target="_blank">DOI</a></div>
         </div>
       </div>
 
@@ -526,8 +529,7 @@
         <div>
           <div class="title">Curved Toroidal Row Column Addressed Transducer for 3D Ultrafast Ultrasound Imaging</div>
           <div class="authors">M. Caudoux, <span class="me">O. Demeulenaere</span>, J. Porée, J. Sauvage, P. Mateo, B. Ghaleh, M. Flesch, G. Ferin, M. Tanter, T. Deffieux, C. Papadacci, M. Pernot</div>
-          <div class="venue">IEEE Transactions on Medical Imaging, 2024</div>
-          <div class="actions"><a href="https://doi.org/10.1109/TMI.2024.3391689" target="_blank">DOI</a></div>
+          <div class="venue">IEEE Transactions on Medical Imaging, 2024 — <a href="https://doi.org/10.1109/TMI.2024.3391689" target="_blank">DOI</a></div>
         </div>
       </div>
 
@@ -536,8 +538,7 @@
         <div>
           <div class="title">Assessment of coronary microcirculation alterations in a porcine model of no-reflow using ultrasound localization microscopy: a proof of concept study</div>
           <div class="authors"><span class="me">O. Demeulenaere</span>, P. Mateo, R. Ferrera, P.-M. Chiaroni, A. Bizé, J. Dai, L. Sambin, R. Gallet, M. Tanter, C. Papadacci, B. Ghaleh, M. Pernot</div>
-          <div class="venue">eBioMedicine, 2023</div>
-          <div class="actions"><a href="https://doi.org/10.1016/j.ebiom.2023.104727" target="_blank">DOI</a></div>
+          <div class="venue">eBioMedicine, 2023 — <a href="https://doi.org/10.1016/j.ebiom.2023.104727" target="_blank">DOI</a></div>
         </div>
       </div>
 
@@ -546,49 +547,44 @@
         <div>
           <div class="title">Coronary Flow Assessment Using 3-Dimensional Ultrafast Ultrasound Localization Microscopy</div>
           <div class="authors"><span class="me">O. Demeulenaere</span>, Z. Sandoval, P. Mateo, A. Dizeux, O. Villemain, R. Gallet, B. Ghaleh, T. Deffieux, C. Deméné, M. Tanter, C. Papadacci, M. Pernot</div>
-          <div class="venue">JACC: Cardiovascular Imaging, 2022</div>
-          <div class="actions"><a href="https://doi.org/10.1016/j.jcmg.2022.02.008" target="_blank">DOI</a></div>
+          <div class="venue">JACC: Cardiovascular Imaging, 2022 — <a href="https://doi.org/10.1016/j.jcmg.2022.02.008" target="_blank">DOI</a></div>
         </div>
       </div>
-    </div>
 
-    <div class="paper-block" style="margin-top:36px;">
+      </div>
+      <div id="pub-2" class="topic-section" style="margin-bottom:24px;">
       <h3 style="font-family:system-ui,sans-serif; font-size:1.05rem; margin-bottom:10px;">Patents</h3>
       <div class="paper-item" style="border-top:none;">
         <div class="num">1.</div>
         <div>
           <div class="title">Thermal Spatial Sound Modulator and Method for Sound Modulation</div>
-          <div class="authors">P. Fischer, A. Athanassiadis, <span class="me">O. Demeulenaere</span>, R. Goyal — WO2025191513A1, 2025</div>
-          <div class="actions"><a href="https://patents.google.com/patent/WO2025191513A1" target="_blank">Patent</a></div>
+          <div class="authors">P. Fischer, A. Athanassiadis, <span class="me">O. Demeulenaere</span>, R. Goyal — WO2025191513A1, 2025 — <a href="https://patents.google.com/patent/WO2025191513A1" target="_blank">Patent</a></div>
         </div>
       </div>
       <div class="paper-item">
         <div class="num">2.</div>
         <div>
           <div class="title">Method and apparatus for ultrasonic evaluation of an isolated organ</div>
-          <div class="authors">M. Pernot, M. Tanter, <span class="me">O. Demeulenaere</span>, C. Papadacci, O. Pedreira, R. Ferrera — US20250224513A1, 2025</div>
-          <div class="actions"><a href="https://patents.google.com/patent/US20250224513A1" target="_blank">Patent</a></div>
+          <div class="authors">M. Pernot, M. Tanter, <span class="me">O. Demeulenaere</span>, C. Papadacci, O. Pedreira, R. Ferrera — US20250224513A1, 2025 — <a href="https://patents.google.com/patent/US20250224513A1" target="_blank">Patent</a></div>
         </div>
       </div>
       <div class="paper-item">
         <div class="num">3.</div>
         <div>
           <div class="title">3-D Ultrasound Coronarography, a non-ionizing and non-invasive technology for multi-scale anatomical and functional imaging of coronary circulation</div>
-          <div class="authors">M. Pernot, M. Tanter, C. Papadacci, <span class="me">O. Demeulenaere</span> — US12408890B2, 2025</div>
-          <div class="actions"><a href="https://patents.google.com/patent/US12408890B2" target="_blank">Patent</a></div>
+          <div class="authors">M. Pernot, M. Tanter, C. Papadacci, <span class="me">O. Demeulenaere</span> — US12408890B2, 2025 — <a href="https://patents.google.com/patent/US12408890B2" target="_blank">Patent</a></div>
         </div>
       </div>
-    </div>
 
-    <div class="paper-block" style="margin-top:36px;">
+      </div>
+      <div id="pub-3" class="topic-section" style="margin-bottom:24px;">
       <h3 style="font-family:system-ui,sans-serif; font-size:1.05rem; margin-bottom:10px;">Invited Contributions to Professional / Scientific Journals</h3>
       <div class="paper-item" style="border-top:none;">
         <div class="num">1.</div>
         <div>
           <div class="title">Shaping Ultrasonic Wavefronts Dynamically</div>
           <div class="authors"><span class="me">O. Demeulenaere</span>, A. G. Athanassiadis, P. Fischer</div>
-          <div class="venue">Acoustics Today, Fall 2026<span class="tag">Invited</span></div>
-          <div class="actions"><a href="https://acousticstoday.org/shaping-ultrasonic-wavefronts-dynamically-oscar-demeulenaere-athanasios-g-athanassiadis-and-peer-fischer/" target="_blank">Link</a></div>
+          <div class="venue">Acoustics Today, Fall 2026<span class="tag">Invited</span> — <a href="https://acousticstoday.org/shaping-ultrasonic-wavefronts-dynamically-oscar-demeulenaere-athanasios-g-athanassiadis-and-peer-fischer/" target="_blank">Link</a></div>
         </div>
       </div>
       <div class="paper-item">
@@ -596,13 +592,12 @@
         <div>
           <div class="title">Sound, sculpted in glass</div>
           <div class="authors"><span class="me">O. Demeulenaere</span>, A. Athanassiadis, P. Fischer, J. Schell</div>
-          <div class="venue">Polytec Magazine, Nov. 2026<span class="tag">Invited</span></div>
-          <div class="actions"><a href="https://magazine.polytec.com/en/sound-sculpted-in-glass" target="_blank">Link</a></div>
+          <div class="venue">Polytec Magazine, Nov. 2026<span class="tag">Invited</span> — <a href="https://magazine.polytec.com/en/sound-sculpted-in-glass" target="_blank">Link</a></div>
         </div>
       </div>
-    </div>
 
-    <div class="paper-block" style="margin-top:36px;">
+      </div>
+      <div id="pub-4" class="topic-section" style="margin-bottom:24px;">
       <h3 style="font-family:system-ui,sans-serif; font-size:1.05rem; margin-bottom:10px;">Science outreach</h3>
       <div class="outreach-item" style="border-top:none;">
         <div class="what">Featured in a science outreach video on the Scilabus YouTube channel: "La vision surhumaine est là (mieux que l'IA)" (2023)</div>
@@ -614,6 +609,8 @@
         <div class="where">Interviewed in the science section of "Le Figaro", a French newspaper</div>
         <div class="actions"><a href="https://www.lefigaro.fr/sciences/des-microbulles-et-des-ultrasons-pour-mettre-coeur-et-cerveau-a-nu-20220516" target="_blank">Read the article</a></div>
       </div>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -829,6 +826,7 @@
   }
   wireTopicNav("research-nav");
   wireTopicNav("exp-nav");
+  wireTopicNav("pub-nav");
 </script>
 
 </body>
