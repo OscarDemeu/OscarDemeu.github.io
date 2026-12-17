@@ -53,6 +53,8 @@
   .home-grid { display: grid; grid-template-columns: 240px 1fr; gap: 34px; align-items: start; }
   .home-grid img.photo { width: 240px; height: 240px; border-radius: 12px; object-fit: cover; background: #ffffff; border: 1px solid var(--line); }
   .home-grid .about-title { font-family: system-ui, sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+  .home-grid p { margin: 8px 0; padding-left: 1.4em; position: relative; }
+  .home-grid p::before { content: "→"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 600; }
   .box-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 20px; }
   .box-link { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; text-decoration: none; color: var(--ink); font-family: system-ui, sans-serif; font-size: 0.92rem; transition: border-color 0.15s, box-shadow 0.15s; }
   .box-link:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(15,94,168,0.12); }
@@ -198,7 +200,19 @@
       <img class="photo" src="Home/my%20photo.jpg" alt="Oscar Demeulenaere" />
       <div>
         <div class="about-title">About me</div>
-        <p>I work at the interface of physics and medicine, bringing concepts from physics (acoustic metamaterials, holography, super-resolution ...) to innovate in medical imaging (3D ultrafast ultrasound, shear wave elastography, microcirculation imaging...).</p>
+        <p>
+          I'm a physicist and engineer who likes building things as much as understanding them.
+          I am currently a postdoctoral researcher at Inserm/CNRS and develop 3D ultrasound imaging for cardiac applications.
+        </p>
+        <p>
+          My background blends physics research (Ph.D. 2022) with hands-on engineering (acoustics, optics, microfluidics, automated setups...).
+        </p>
+        <p>
+          Coding is a big part of my work. I develop lab acquisition tools and use GPU computation for fast acquisition of ultrasound images.
+          Lately, I have been exploring local AI, both for privacy and for the pleasure of tinkering.
+        </p>
+
+
         <div class="box-grid">
           <a class="box-link" href="#research"><span class="sym">🔬</span>Explore my research</a>
           <a class="box-link" href="#experiments"><span class="sym">🧪</span>Some lab experiments</a>
