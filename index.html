@@ -118,13 +118,14 @@
   @media (max-width: 560px) { .teach-item { grid-template-columns: 1fr; gap: 2px; } }
 
   /* ===== CV tab ===== */
-  .cv-entry { display: grid; grid-template-columns: 150px 130px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); align-items: center; }
+  .cv-entry { display: grid; grid-template-columns: 100px 110px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px dashed var(--line); align-items: center; }
   .cv-entry.no-logo { grid-template-columns: 150px 1fr; }
   .cv-entry .when { font-family: system-ui, sans-serif; font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
   .cv-entry .logos { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .cv-entry .logos img { width: 120px; max-height: 110px; object-fit: contain; }
+  .cv-entry .logos img { width: 100px; max-height: 100px; object-fit: contain; }
   .cv-entry .what { font-family: system-ui, sans-serif; font-size: 0.92rem; }
   .cv-entry .what b { display: block; font-size: 0.95rem; }
+  .cv-entry .when .country { font-size: 0.78rem; }
   .cv-entry .what .detail { color: var(--muted); font-size: 0.84rem; }
   .cv-entry .detail ul { margin: 4px 0 0 18px; }
   .cv-entry .detail li { margin: 2px 0; }
@@ -684,14 +685,14 @@
   <section id="cv" class="panel">
     <h2>Positions</h2>
     <div class="cv-entry">
-      <div class="when">2026 – present</div>
+      <div class="when">2026 – present<br /><span class="country">🇫🇷 France</span></div>
       <div class="logos"><img src="CV/InsermSeul_Rvb__noir.png" alt="Inserm" /></div>
       <div class="what"><b>Physics for Medicine</b>
         <span class="detail">Postdoctoral researcher — <i>ESPCI</i> / <i>CNRS</i> / <i>Inserm</i>, Paris. Ultrafast 3D Shear Wave Elastography (SWE) for cardiac applications; ultrasound imaging sequence development for clinical practice.</span>
       </div>
     </div>
     <div class="cv-entry">
-      <div class="when">2023 – 2025</div>
+      <div class="when">2023 – 2025<br /><span class="country">🇩🇪 Germany</span></div>
       <div class="logos">
         <img src="CV/Max%20Planck%20Institute.png" alt="Max Planck Institute" />
         <img src="CV/Heidelberg%20University.png" alt="Heidelberg University" />
@@ -701,14 +702,14 @@
       </div>
     </div>
     <div class="cv-entry">
-      <div class="when">2023</div>
+      <div class="when">2023<br /><span class="country">🇫🇷 France</span></div>
       <div class="logos"><img src="CV/InsermSeul_Rvb__noir.png" alt="Inserm" /></div>
       <div class="what"><b>Physics for Medicine</b>
         <span class="detail">Postdoctoral researcher — <i>ESPCI</i> / <i>CNRS</i> / <i>Inserm</i>, Paris. Optimization of the addressing of a transducer for 3D cardiac ultrasound imaging; simulation of 3D acoustic wavefront propagation.</span>
       </div>
     </div>
     <div class="cv-entry">
-      <div class="when">2019 – 2022</div>
+      <div class="when">2019 – 2022<br /><span class="country">🇫🇷 France</span></div>
       <div class="logos"><img src="CV/PSL%20university.png" alt="PSL University" /></div>
       <div class="what"><b>Physics for Medicine</b>
         <span class="detail">Ph.D. student — <i>ESPCI</i> – PSL University, Paris. 3D Ultrasound Localization Microscopy of the coronary microcirculation of the beating heart, as a new ultrasound coronary angiography.</span>
